@@ -81,8 +81,12 @@
 }
 
 % 4. 目录超链接与PDF元数据设置
+% 先加载 titlesec，使 hyperref 的书签锚点落在换页后的标题上。
+\usepackage{titlesec}
 \usepackage{hyperref}
 \hypersetup{
+    pdftitle={9-5/8 英寸井筒深度清洁关键技术升级研究 项目成果总结报告},
+    pdfauthor={中国石油大学（北京）},
     colorlinks=true,          linkcolor=blue,        
     urlcolor=blue,         
     citecolor=green,       
@@ -91,7 +95,6 @@
 }
 
 % 5. 章节排版控制
-\usepackage{titlesec}
 \usepackage{indentfirst} %强制所有章节后的首段自动首行缩进，完美解决问题
 
 % 章标题：15pt 加粗，居中（字号取自 COSL 项目成果总结报告模板的一级标题）
@@ -234,6 +237,8 @@
 \input{chapters/research4-6/preamble.tex}
 
 \begin{document}
+\setlength{\emergencystretch}{4em}
+\hypersetup{pageanchor=false}
 
 % === 官方封面（附件7.7 项目成果总结报告 / 7.8 知识产权不侵权声明 / 7.9 签字页）===
 % 三页由 Word 原件转换得到，放在报告最前面，版式保持原件不变
@@ -246,7 +251,7 @@
 \begin{titlepage}
     \centering 
     \vspace*{4cm} 
-    {\Huge \bfseries \textcolor{red}{9-5/8\inch 井筒深度清洁关键技术升级研究及应用} \par} 
+    {\Huge \bfseries \textcolor{red}{9-5/8\inch 井筒深度清洁关键技术升级研究} \par}
     \vspace{2cm} 
     {\Large \textcolor{red}{项目成果总结报告} \par} 
     \vspace{4cm} 
@@ -260,6 +265,7 @@
 % === 开篇：项目总体情况（置于目录之前，罗马数字页码） ===
 \clearpage
 \pagenumbering{Roman}
+\hypersetup{pageanchor=true}
 \input{chapters/overview/overview.tex}
 
 % === 目录部分 ===
@@ -273,7 +279,7 @@
 
 
 % --- 第一章：调研与技术路线（新增，含国内/外工具优缺点对比与技术路线图） ---
-%\input{chapters/survey/chapter-survey.tex}
+% 调研与技术路线见附件3，正文沿用现行六章结构。
 
 % --- 第二章 ---
 \chapter{砂砾、铁屑、结垢物、蜡等井筒内的运移及分布规律研究}
@@ -335,7 +341,7 @@
 \clearpage
 \setcounter{chapter}{2}
 \setcounter{section}{0}
-\renewcommand{\thefigure}{\arabic{chapter}-\arabic{figure}}
+\renewcommand{\thefigure}{附2-\arabic{figure}}
 \renewcommand{\thetable}{\arabic{chapter}-\arabic{table}}
 \setcounter{figure}{0}
 \setcounter{table}{0}
@@ -344,5 +350,20 @@
 \addcontentsline{toc}{chapter}{附件2}
 \markboth{附件2}{附件2}
 \input{chapters/appendix2.tex}
+
+% 附件3沿用原调研正文，不改变第1至6章及附件1、2的编号。
+\clearpage
+\setcounter{chapter}{3}
+\setcounter{section}{0}
+\setcounter{figure}{0}
+\setcounter{table}{0}
+\renewcommand{\thefigure}{附3-\arabic{figure}}
+\renewcommand{\thetable}{附3-\arabic{table}}
+\chapter*{附件3\quad 井筒深度清洁技术研究现状与总体技术路线}
+\phantomsection\label{app:survey}
+\addcontentsline{toc}{chapter}{附件3\quad 井筒深度清洁技术研究现状与总体技术路线}
+\markboth{附件3}{附件3}
+\def\SurveyAsAppendix{1}
+\input{chapters/survey/chapter-survey.tex}
 
 \end{document}
