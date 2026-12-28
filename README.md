@@ -2,6 +2,8 @@
 
 ## 1. 编译入口
 
+全册从 `main.tex` 编译，研究内容 4–6 统一编辑 `chapters/research4-6/chapter4.tex`、`chapter5.tex`、`chapter6.tex`。`research4-6.tex` 独立编译相同的三章。第 5.2 节保留主工程的部件实验。`complete.tex`、`editable456.tex` 和 `research456-20261216.tex` 只转入现用源文件。带 20261216 日期的 47 页 PDF 为早期预览，表内数据已有勘误，审阅请打开本次生成的 `main.pdf` 或 `research4-6.pdf`。
+
 - 主文件：**`main.tex`**（务必编译它，**不要**直接编译 `chapters/chapter3/*.tex`，
   否则里面的 `figure/...` 相对路径找不到，会表现为“图片显示不出来/图丢失”）。
 - 在仓库**根目录**编译：
@@ -92,4 +94,3 @@ PDF 生成 183 s → 14 s。300 DPI 已高于印刷要求（正文插图 300 DPI
   `rm -rf figure/_orig`。
 - 以后想再次缩图，直接运行上面的 `optimize_figures.py --dry-run` 查看，再加 `--apply`。
 - 定稿若嫌 `-z 1` 的 PDF 偏大，跑 `./build-fast.sh --final`（`-z 9`，约 3 分钟）。
-

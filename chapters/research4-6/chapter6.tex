@@ -2,34 +2,34 @@
 \chapter{评价实验过程运转映射数字孪生技术研究}
 \label{chap:r46-6}
 
-本项研究围绕井筒清洁工具评价实验装置，完成三维场景构建、数字孪生应用室内部署及控制系统数据联调，实现实验运行参数监测和工具运动的虚实映射。系统将实验台架、动力驱动和流体循环装置与参数显示对应，使操作人员能够在同一界面观察工具运行状态及参数变化。
+项目组构建了工具评价实验装置数字孪生系统，将设备动作、运行参数和三维模型置于同一监测界面。装置进给、回退和旋转时，三维模型随设备数据更新，运行曲线同步显示载荷、进尺和循环参数。
 
-已完成装置与虚拟模型的数据联调，实现工具前进、停止、后退和旋转的映射。2026年9月30日现场画面记录了控制端与孪生端的运行参数；杭州多算科技有限公司于10月8日出具盖章的《数字孪生系统联调及参数比对情况说明》，并在附页列出参数比对和计算方法。
+系统联调从参数和动作两方面开展。参数比对选取钻压、转速和位移，动作对照选取主轴旋转、轴向往复及两者的复合运动。
 
 \section{数字孪生系统总体方案}
 \label{sec:r46-6.1}
 
-系统按物理层、通信层、数据层、模型层和应用层组织。实验装置及采集系统提供数据，读取服务连接控制系统与孪生应用，虚拟模型根据运行数据更新运动部件，应用页面显示三维场景和参数曲线。总体方案采用读取数据库的方式对接实验参数，使装置显示与参数记录具有共同的数据来源。
+系统由物理层、通信层、数据层、模型层和应用层组成（表\ref{tab:r46-6-1}）。设备端采集运行参数并写入数据库，孪生端通过读取服务获取数据。位移与转速用于更新模型的位置和运动状态，钻压、扭矩等参数用于显示载荷变化。三维场景与参数曲线共用同一组设备数据。
 
-\begin{table}[htbp]
-	\centering
-	\caption{数字孪生系统组成及作用}
-	\label{tab:r46-6-1}
-	\renewcommand{\arraystretch}{1.5}
-	\begin{tabularx}{.9\textwidth}{CCC}
-		\toprule
-		层级 & 主要内容 & 承担的功能 \\
-		\midrule
-		物理层 & 台架、工具、工件及传感器 & 执行实验并测量运行参数 \\
-		通信层 & 控制系统接口与数据读取服务 & 传送测量值、设备状态和时间 \\
-		数据层 & 实时参数、实验信息和历史记录 & 整理、保存及查询实验数据 \\
-		模型层 & 设备三维模型与运动部件 & 根据位移、转速更新运行状态 \\
-		应用层 & 数据总览和实验场景界面 & 显示装置、监测参数及实验过程 \\
-		\bottomrule
-	\end{tabularx}
+\begin{table}[H]
+  \centering
+  \caption{数字孪生系统组成及作用}
+  \label{tab:r46-6-1}
+  \setstretch{1.05}\fontsize{10.5}{13}\selectfont\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.18}
+  \begin{tabular}{@{}>{\centering\arraybackslash}m{\dimexpr 0.21\linewidth-2.52pt\relax}>{\centering\arraybackslash}m{\dimexpr 0.37\linewidth-4.44pt\relax}>{\centering\arraybackslash}m{\dimexpr 0.42\linewidth-5.04pt\relax}@{}}
+  \toprule
+    层级 & 主要内容 & 承担的功能 \\
+  \midrule
+    物理层 & 台架、工具、工件及传感器 & 执行实验并测量运行参数 \\
+    通信层 & 控制系统接口与数据读取服务 & 传送测量值、设备状态和时间 \\
+    数据层 & 实时参数、实验信息和历史记录 & 整理、保存及查询实验数据 \\
+    模型层 & 设备三维模型与运动部件 & 根据位移、转速更新运行状态 \\
+    应用层 & 数据总览和实验场景界面 & 显示装置、监测参数及实验过程 \\
+  \bottomrule
+  \end{tabular}
 \end{table}
 
-三维对象以评价装置实际布局为依据，保留动力驱动、试验台架、液压系统、循环泵、管线和待测组件的空间关系。场景将固定结构与运动部件分别设置，以工具轴向位移和旋转运动作为主要映射对象。
+以主机导轨为轴向位置基准，按实际装置布局建立驱动装置、试验台架和循环系统模型。夹持机构与导轨提供固定参照，进给机构和主轴分别反映工具的移动与旋转。
 
 \section{评价装置与虚拟模型构建}
 \label{sec:r46-6.2}
@@ -37,123 +37,143 @@
 实际装置通过动力驱动及进给机构完成工具旋转和轴向运动，夹持机构固定工具与工件，循环系统提供流体条件。虚拟场景对应建立驱动装置、主机导轨、夹持部件及循环设备，用于观察装置连接关系与工具所在位置。评价装置实物及数字孪生模型分别见图\ref{fig:r46-6-1}和图\ref{fig:r46-6-2}。
 
 \begin{figure}[H]
-	\centering
-	\includegraphics[width=145.000mm,height=0.76\textheight,keepaspectratio]{figure/research4-6/fig6-01-1.jpg}
-	\caption{井筒清洁工具评价实验装置实物}
-	\label{fig:r46-6-1}
+  \centering
+  \includegraphics[width=.86\linewidth,height=.72\textheight,keepaspectratio]{dec456-34.png}%
+  \caption{井筒清洁工具评价实验装置实物}
+  \label{fig:r46-6-1}
 \end{figure}
 
 \begin{figure}[H]
-	\centering
-	\includegraphics[width=145.000mm,height=0.76\textheight,keepaspectratio]{figure/research4-6/fig6-02-1.png}
-	\caption{评价实验装置数字孪生模型}
-	\label{fig:r46-6-2}
+  \centering
+  \includegraphics[width=.85\linewidth,height=.72\textheight,keepaspectratio]{dec456-35.jpg}%
+  \caption{评价实验装置数字孪生模型}
+  \label{fig:r46-6-2}
 \end{figure}
 
-轴向映射将设备位置对应到虚拟部件位置，旋转映射以主轴运动为对象更新模型状态。联调时核对运动方向、初始位置和停止状态，检查模型与装置在前进、停止、后退及旋转过程中的动作是否一致。三维场景中的设备标识与实际装置相对应，便于结合参数曲线定位正在运行的部件。
+以进给机构的初始位置为基准，将设备轴向位移换算为模型位置。主轴转速驱动模型旋转，位移变化反映进给方向及换向位置。
 
 \section{运行数据接入与实验过程监测}
 \label{sec:r46-6.3}
 
-数字孪生应用完成室内部署，并与实验装置控制系统开展数据联调。实验界面以三维装置为主体，周边设置钻压、转速、扭矩、流量及位移等参数的数值或曲线显示。操作人员可在观察装置运动的同时查看参数变化，将加载、旋转和进给过程相互对应。
-
-2026年9月30日现场联调中，控制端与孪生端的运行画面分别如图\ref{fig:r46-6-3}、图\ref{fig:r46-6-4}所示，记录了工具运行状态及对应参数。
+系统从设备端数据库读取运行参数，按实验时间更新三维场景和参数曲线。图\ref{fig:r46-6-3}显示评价装置、待测组件及运行监测界面。轴向位移与主轴转速驱动模型运动，载荷和循环参数用于分析实验过程。
 
 \begin{figure}[H]
-	\centering
-	\includegraphics[width=120.000mm,height=0.76\textheight,keepaspectratio]{figure/research4-6/fig6-03-1.jpg}
-	\caption{现场联调中的评价装置控制界面}
-	\label{fig:r46-6-3}
+  \centering
+  \includegraphics[width=.98\linewidth,height=.72\textheight,keepaspectratio]{dec456-36.png}%
+  \caption{评价装置三维模型与实验运行参数监测界面}
+  \label{fig:r46-6-3}
 \end{figure}
 
-\begin{figure}[H]
-	\centering
-	\includegraphics[width=120.000mm,height=0.76\textheight,keepaspectratio]{figure/research4-6/fig6-04-1.jpg}
-	\caption{现场联调中的数字孪生运行界面}
-	\label{fig:r46-6-4}
-\end{figure}
+观察轴向进给时，结合钻压、钻速和累计进尺判断推进是否连续。观察旋转切削时，对照转速与扭矩识别载荷变化。观察循环过程时，结合泵压和排量判断供液状态。
 
-\begin{table}[htbp]
-	\centering
-	\caption{现场联调画面的对应参数}
-	\label{tab:r46-6-2}
-	\renewcommand{\arraystretch}{1.5}
-	\begin{tabularx}{.95\textwidth}{CCCCC}
-		\toprule
-		核对参数 & 设备端 & 孪生端 & 绝对差值 & 数值一致度 \\
-		\midrule
-		钻压/推拉力 & $-$7.0 kN & $-$7 kN & 0 kN & 100\% \\
-		转速 & 50 r/min & 50 r/min & 0 r/min & 100\% \\
-		位移/累计进尺 & 6040 mm & 6039.64 mm & 0.36 mm & 99.99404\% \\
-		\bottomrule
-	\end{tabularx}
-\end{table}
-
-控制端画面时间为2026年9月30日11:32:53，孪生端为11:32:54。表\ref{tab:r46-6-2}按盖章说明附页统一单位：钻压与转速差值为0，位移差值为0.36 mm。以设备端数值为基准，相对偏差$E=|x_t-x_d|/|x_d|\times100\%$，数值一致度$S=\max(0,100\%-E)$，位移一致度为99.99404\%。
-
-\section{系统联调与实验评价应用}
+\section{设备端与孪生端参数比对}
 \label{sec:r46-6.4}
 
-系统联调核对了工具前进、停止、后退和旋转动作，并比对控制端与孪生端的对应参数，形成实际装置照片、孪生运行画面和第三方盖章说明。上述成果支持评价实验运行数据驱动三维场景及参数显示的功能。
-
-杭州多算科技有限公司于2026年10月8日出具的盖章说明确认，模型由实验数据驱动工具前进、后退和旋转，记录钻压、转速、位移，实现评价实验运转映射；附页列出的三项参数数值一致度均高于90\%。图\ref{fig:r46-6-5}为签章说明，图\ref{fig:r46-6-6}为参数比对及计算方法附页。参数数值比对用于核对两端显示，工作轨迹重合度结合实际与虚拟运动轨迹评价。
+图\ref{fig:r46-6-4}和图\ref{fig:r46-6-5}为2026年9月30日现场联调画面。控制端的推拉力、主轴转速和轴向位移分别对应孪生端的钻压、转速和累计进尺。
 
 \begin{figure}[H]
-	\centering
-	\includegraphics[width=126.000mm,height=0.76\textheight,keepaspectratio]{figure/research4-6/fig6-05-1.png}
-	\caption{数字孪生系统联调及参数比对签章说明}
-	\label{fig:r46-6-5}
+  \centering
+  \includegraphics[width=.83\linewidth,height=.72\textheight,keepaspectratio]{dec456-37.png}%
+  \caption{现场联调中的评价装置控制界面}
+  \label{fig:r46-6-4}
 \end{figure}
 
 \begin{figure}[H]
-	\centering
-	\includegraphics[width=117.000mm,height=0.76\textheight,keepaspectratio]{figure/research4-6/fig6-06-1.png}
-	\caption{盖章说明的参数比对及计算方法附页}
-	\label{fig:r46-6-6}
+  \centering
+  \includegraphics[width=.83\linewidth,height=.72\textheight,keepaspectratio]{dec456-38.png}%
+  \caption{现场联调中的数字孪生运行界面}
+  \label{fig:r46-6-5}
 \end{figure}
 
-\section{三类动作的虚实映射展示}
+控制端画面显示时间为11时32分53秒，孪生端为11时32分54秒。按联调说明附页统一参数单位，以设备端读数为基准逐项核对，结果见表\ref{tab:r46-6-2}。
+
+\begin{table}[H]
+  \centering
+  \caption{现场联调画面的对应参数}
+  \label{tab:r46-6-2}
+  \setstretch{1.05}\fontsize{10.5}{13}\selectfont\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.18}
+  \begin{tabular}{@{}>{\centering\arraybackslash}m{\dimexpr 0.24\linewidth-5.76pt\relax}>{\centering\arraybackslash}m{\dimexpr 0.19\linewidth-4.56pt\relax}>{\centering\arraybackslash}m{\dimexpr 0.19\linewidth-4.56pt\relax}>{\centering\arraybackslash}m{\dimexpr 0.19\linewidth-4.56pt\relax}>{\centering\arraybackslash}m{\dimexpr 0.19\linewidth-4.56pt\relax}@{}}
+  \toprule
+    核对参数 & 设备端 & 孪生端 & 绝对差值 & 数值一致度 \\
+  \midrule
+    钻压/推拉力 & $-$7.0 kN & $-$7 kN & 0 kN & 100\% \\
+    转速 & 50 r/min & 50 r/min & 0 r/min & 100\% \\
+    位移/累计进尺 & 6040 mm & 6039.64 mm & 0.36 mm & 99.99404\% \\
+  \bottomrule
+  \end{tabular}
+\end{table}
+
+设设备端读数为$x_d$，孪生端读数为$x_t$。当$x_d\ne 0$时，相对偏差为$E=|x_t-x_d|/|x_d|\times100\%$，数值一致度为$S=\max(0,100\%-E)$。两端钻压和转速的差值均为零。设备端位移为6040 mm，孪生端累计进尺为6039.64 mm，绝对差值为0.36 mm，位移数值一致度为99.99404\%。
+
+参数比对反映了联调时刻的载荷、旋转和进给状态。合同规定工具模拟轨迹与实际作业轨迹的重合度达到90\%以上。轨迹评价的对象是同一工具参考点随时间变化的位置序列。
+
+杭州多算科技有限公司于2026年10月8日出具的联调说明及参数比对附页见本章末图\ref{fig:r46-6-9}和图\ref{fig:r46-6-10}。
+
+\section{主轴旋转与轴向运动的虚实对照}
 \label{sec:r46-6.5}
 
-在参数联调的基础上，按单独旋转、前进后退、前进后退加旋转三类动作组织设备端与孪生端的同步演示。设备端观察轴杆转动、轴向推进与换向，孪生端观察对应部件运动及参数显示。三类动作分别展示单一旋转、单一平移及复合运动的映射情况，见表\ref{tab:r46-6-3}和图\ref{fig:r46-6-7}至图\ref{fig:r46-6-9}。
+表\ref{tab:r46-6-3}列出三类动作的观察内容。设备录像和孪生系统录屏按同一轮动作配对，左侧为实验装置，右侧为三维模型。图\ref{fig:r46-6-6}通过轴杆标记对照主轴旋转，对照轴向往复时观察移动部件与导轨的相对位置。
 
-\begin{table}[htbp]
-	\centering
-	\caption{三类动作的设备与孪生端对照内容}
-	\label{tab:r46-6-3}
-	\renewcommand{\arraystretch}{1.5}
-	\begin{tabularx}{.9\textwidth}{CCC}
-		\toprule
-		动作类型 & 设备端观察 & 孪生端对应 \\
-		\midrule
-		旋转 & 轴杆表面色纹转动；启动和停止状态 & 模型旋转状态及转速参数变化 \\
-		前进后退 & 轴向位移、推进、换向及后退过程 & 运动部件位置与移动方向 \\
-		前进后退加旋转 & 轴向移动与轴杆转动同时进行 & 平移与旋转的复合映射 \\
-		\bottomrule
-	\end{tabularx}
+\begin{table}[H]
+  \centering
+  \caption{三类动作的设备与孪生端对照内容}
+  \label{tab:r46-6-3}
+  \setstretch{1.05}\fontsize{10.5}{13}\selectfont\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.18}
+  \begin{tabular}{@{}>{\centering\arraybackslash}m{\dimexpr 0.18\linewidth-2.16pt\relax}>{\centering\arraybackslash}m{\dimexpr 0.41\linewidth-4.92pt\relax}>{\centering\arraybackslash}m{\dimexpr 0.41\linewidth-4.92pt\relax}@{}}
+  \toprule
+    动作类型 & 设备端观察 & 孪生端对应 \\
+  \midrule
+    旋转 & 轴杆表面色纹转动；启动和停止状态 & 模型旋转状态及转速参数变化 \\
+    前进后退 & 轴向位移、推进、换向及后退过程 & 运动部件位置与移动方向 \\
+    前进后退加旋转 & 轴向移动与轴杆转动同时进行 & 平移与旋转的复合映射 \\
+  \bottomrule
+  \end{tabular}
 \end{table}
 
 \begin{figure}[H]
-	\centering
-	\includegraphics[width=130.000mm,height=0.76\textheight,keepaspectratio]{figure/research4-6/fig6-07-1.png}
-	\caption{工具旋转的设备端与孪生端对照}
-	\label{fig:r46-6-7}
+  \centering
+  \includegraphics[width=.94\linewidth,height=.72\textheight,keepaspectratio]{dec456-39.jpg}%
+  \caption{主轴旋转的设备端与孪生端对照}
+  \label{fig:r46-6-6}
 \end{figure}
 
 \begin{figure}[H]
-	\centering
-	\includegraphics[width=130.000mm,height=0.76\textheight,keepaspectratio]{figure/research4-6/fig6-08-1.png}
-	\caption{工具前进后退的设备端与孪生端对照}
-	\label{fig:r46-6-8}
+  \centering
+  \includegraphics[width=.94\linewidth,height=.25\textheight,keepaspectratio]{dec456-40.jpg}%
+  \par\smallskip
+  \includegraphics[width=.94\linewidth,height=.25\textheight,keepaspectratio]{dec456-41.jpg}%
+  \par\smallskip
+  \includegraphics[width=.94\linewidth,height=.25\textheight,keepaspectratio]{dec456-42.jpg}%
+  \caption{轴向往复运动对照（自上而下为相对播放时间0、14、28秒）}
+  \label{fig:r46-6-7}
+\end{figure}
+
+图\ref{fig:r46-6-7}中，设备端的蓝色移动部件沿导轨向左移动，随后向右返回。孪生端从斜上方显示同一轮运动，沿导轨对照可以辨认进给与回退的先后顺序。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.94\linewidth,height=.72\textheight,keepaspectratio]{dec456-43.jpg}%
+  \caption{轴向往复与主轴旋转的复合运动对照}
+  \label{fig:r46-6-8}
+\end{figure}
+
+复合运动同时涉及主轴旋转和轴向位移。图\ref{fig:r46-6-8}将两个视角并列，便于在同一段录像中对照轴杆旋转状态和进给机构的位置变化。
+
+\section{实验评价应用与本章研究成果}
+\label{sec:r46-6.6}
+
+项目组完成了评价装置三维建模、运行数据接入和系统联调，实现了主轴旋转、轴向进给、停止和回退的虚实映射。系统将设备动作与钻压、转速、扭矩、钻速、进尺、泵压和排量关联，支持按实验时段复核加载、切削与循环过程。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=.96\linewidth,height=.81\textheight,keepaspectratio]{dec456-44.jpg}%
+  \caption{数字孪生系统联调及参数比对签章说明}
+  \label{fig:r46-6-9}
 \end{figure}
 
 \begin{figure}[H]
-	\centering
-	\includegraphics[width=130.000mm,height=0.76\textheight,keepaspectratio]{figure/research4-6/fig6-09-1.png}
-	\caption{工具前后移动与旋转复合动作对照}
-	\label{fig:r46-6-9}
+  \centering
+  \includegraphics[width=.96\linewidth,height=.81\textheight,keepaspectratio]{dec456-45.jpg}%
+  \caption{参数比对及计算方法附页}
+  \label{fig:r46-6-10}
 \end{figure}
-
-演示按原速播放，以同一轮动作和换向位置配对观察，图中共同计时表示剪辑后的相对播放时间。参数数值一致度按第\ref{sec:r46-6.3}节的盖章比对记录计算；连续轨迹重合度与端到端时延分别对应轨迹记录和同步计时评价，不由单帧画面或共同播放时间推算。
-
-数字孪生系统将评价装置、运行参数和工具动作关联，实现实验过程的同屏监测、动作映射和结果回看，形成设备模型、数据接入、参数比对及三类动作演示成果。
