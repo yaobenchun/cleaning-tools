@@ -83,6 +83,8 @@
 % 4. 目录超链接与PDF元数据设置
 % 先加载 titlesec，使 hyperref 的书签锚点落在换页后的标题上。
 \usepackage{titlesec}
+\usepackage{setspace}
+\usepackage[bottom]{footmisc}
 \usepackage{hyperref}
 \hypersetup{
     pdftitle={9-5/8 英寸井筒深度清洁关键技术升级研究 项目成果总结报告},
@@ -152,7 +154,6 @@
 \usepackage{amsmath,amssymb,bm}       
 \usepackage{caption}       
 \captionsetup[subfloat]{skip=1pt}
-\usepackage{setspace}      
 \setstretch{1.25}   % 行距：1.25 倍（原为 \onehalfspacing，约 1.5 倍）
 
 % 表格内文本统一为单倍行距（正文仍保持 1.25 倍）
@@ -184,7 +185,6 @@
 
 \usepackage{multirow}  % 画出有单元合并的表格
 
-\usepackage[bottom]{footmisc} % 推荐加载此宏包以获得更好脚注效果；bottom：脚注始终压在页面最底部，排在底部浮动图之后，避免脚注跑到图片上方
 
 \usepackage{tabularx}   % 自适应列宽宏包
 
