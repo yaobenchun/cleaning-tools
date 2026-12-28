@@ -1,0 +1,63 @@
+Article
+
+Experimental Study on Sand-Washing in Horizontal Wells
+Yong Li 1 , Han Xiao 1 , Ruitao Sun 1 , Xingmin Huang 2 and Benchun Yao 2, *
+
+                                         1   China Oilfield Services Limited, Tianjin 300459, China; liyong22@cosl.com.cn (Y.L.); xiaohan2@cnooc.com.cn (H.X.);
+                                             sunrt2@cosl.com.cn (R.S.)
+                                         2   College of Mechanical and Transportation Engineering, China University of Petroleum, Beijing 102249, China;
+                                             hxmmogul@163.com
+                                         *   Correspondence: yaobenchun@cup.edu.cn
+
+
+                                         Abstract
+                                         In horizontal wells, sand readily settles at the bottom of the annulus under gravity, forming
+                                         sand beds that may lead to string sticking in sand-washing operations. To clarify the
+                                         dynamic evolution of annular sand beds, a horizontal wellbore sand-washing experimental
+                                         system was developed. Clean water and a 0.3 wt% guar gum solution were used as washing
+                                         fluids to investigate sand-bed front morphology, self-excited oscillation, stratified transport,
+                                         and deposition height under different inlet Reynolds numbers. The results show that,
+                                         during clean water sand-washing, the sand-bed front exhibited inflection-point instability,
+                                         stagnation-point formation, and secondary bed branching with increasing inlet Reynolds
+                                         number, accompanied by periodic self-excited oscillations. In contrast, no oscillation
+                                         occurred in the guar gum solution, and the sand-bed front became more streamlined. For
+                                         both fluids, stratified transport consisting of a convective layer and a shear-slip layer was
+                                         observed above the sand bed, while the slip-layer thickness in the guar gum solution
+                                         was approximately 45.0% lower than that in water. Based on dimensional analysis and
+                                         experimental data, correlations for the dimensionless migration velocity of the sand front
+                                         and the local Reynolds number were established. An implicit method for predicting the
+                                         maximum sand-bed height was proposed, with an error below 1.15%. The results indicate
+                                         that the sand-bed deposition height decreases nearly linearly with increasing inlet Reynolds
+                                         number, whereas the absolute migration velocity of the sand front remains low, resulting in
+                                         poor sand-washing efficiency. The findings provide guidance for optimizing sand-washing
+                                         flow rates and assessing sand-sticking risks in horizontal wells.
+
+                                         Keywords: horizontal well; sand-washing; well cleanout; sand-bed migration; sand transport
+
+
+
+
+                                         1. Introduction
+                                              In sand-washing operations for oil and gas wells, whether sand can be effectively
+Academic Editor: Reza Taherdangkoo
+                                         carried out of the wellbore by the cleanout fluid is critical to operational success. In
+                                         horizontal wells, gravity acts perpendicular to the direction of sand transport, so improper
+Received: 9 June 2026
+Revised: 3 July 2026
+                                         operating parameters can easily cause local sand-bed formation. The locking effect of
+Accepted: 8 July 2026                    such sand beds may induce sand sticking of downhole tools as well as the cleanout string,
+Published: 13 July 2026                  leading to workover accidents.
+Copyright: © 2026 by the authors.             Sand transportation in horizontal wells is a complex multiphase process involv-
+Licensee MDPI, Basel, Switzerland.       ing strong interactions between the sand and wall. Conventional macroscopic models
+This article is an open access article
+                                         therefore have difficulty accurately describing the dynamic formation and evolution of
+distributed under the terms and
+                                         sand beds, especially under low-flow-rate conditions. To address this issue, many re-
+conditions of the Creative Commons
+Attribution (CC BY) license.
+                                         searchers have investigated critical sand transport conditions by experiments. Wick first
+
+
+
+Processes 2026, 14, 2275                                                                                               https://doi.org/10.3390/pr14142275
+

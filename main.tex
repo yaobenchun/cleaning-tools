@@ -152,6 +152,15 @@
 \usepackage{setspace}      
 \setstretch{1.25}   % 行距：1.25 倍（原为 \onehalfspacing，约 1.5 倍）
 
+% 表格内文本统一为单倍行距（正文仍保持 1.25 倍）
+% 用 \setstretch{1} 而不是 \singlespacing：后者带 \vskip，会在嵌套 tabular 单元格里报错
+\usepackage{etoolbox}
+\AtBeginEnvironment{table}{\setstretch{1}}
+\AtBeginEnvironment{table*}{\setstretch{1}}
+\AtBeginEnvironment{tabular}{\setstretch{1}}
+\AtBeginEnvironment{tabularx}{\setstretch{1}}
+\AtBeginEnvironment{longtable}{\setstretch{1}}
+
 \usepackage{tikz}
 \usetikzlibrary{shapes.geometric, arrows.meta,calc} % 几何图形、箭头样式
 \usepackage{pgfplots}      % part1-3in1-fatigue.tex 中的 axis 环境
@@ -321,5 +330,19 @@
 \markboth{附件1}{附件1}
 
 \input{chapters/appendix1.tex}
+
+% ===== 附件2：专利与论文成果证明材料 =====
+\clearpage
+\setcounter{chapter}{2}
+\setcounter{section}{0}
+\renewcommand{\thefigure}{\arabic{chapter}-\arabic{figure}}
+\renewcommand{\thetable}{\arabic{chapter}-\arabic{table}}
+\setcounter{figure}{0}
+\setcounter{table}{0}
+\chapter*{附件2}
+\phantomsection\label{app:ip}
+\addcontentsline{toc}{chapter}{附件2}
+\markboth{附件2}{附件2}
+\input{chapters/appendix2.tex}
 
 \end{document}
